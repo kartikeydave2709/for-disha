@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+For Disha ❤️</title>
+
+<style>
+.letter {
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: left;
+    color: #444;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 320px;
+    transition: opacity 0.5s ease;
+    position: relative;
+    z-index: 2;
+}
+
+h2 {
+    color: #ff4d6d;
+}
+
+button {
+    margin: 10px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    background-color: #ff85a2;
+    color: white;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.fade {
+    opacity: 0;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+    color: #ff4d6d;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+/* Music button */
+.music-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff4d6d;
+}
+</style>
+
+</head>
+
+<body>
+
+<button class="music-btn" onclick="playMusic()">🎵</button>
+
+<div class="card" id="card">
+    <h2 id="question">Do you love me? ❤️</h2>
+    <div id="options"></div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let card = document.getElementById("card");
+let question = document.getElementById("question");
+let options = document.getElementById("options");
+
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 200);
+
+function setFade(callback) {
+    card.classList.add("fade");
+    setTimeout(() => {
+        callback();
+        card.classList.remove("fade");
+    }, 500);
+}
+
+function loadQ1() {
+    question.innerText = "Do you love me? ❤️";
+    options.innerHTML = `
+        <button id="noBtn">No 😒</button>
+        <button onclick="nextQ2('yes')">Yes 🙂</button>
+        <button onclick="maybe()">Maybe 🤔</button>
+        <button onclick="nextQ2('love')">I LOVE YOU SOOO MUCHHH 💖</button>
+    `;
+
+    let noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        let x = Math.random() * 200 - 100;
+        let y = Math.random() * 200 - 100;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+}
+
+function maybe() {
+    setFade(() => {
+        question.innerText = "Are you serious? Think again 😏";
+        options.innerHTML = "";
+    });
+
+    setTimeout(() => {
+        setFade(loadQ1);
+    }, 1200);
+}
+
+function nextQ2(type) {
+    setFade(() => {
+        if (type === 'yes') {
+            question.innerText = "That’s a good start 😌";
+        } else {
+            question.innerText = "Okay wow, I’m blushing already 🥹";
+        }
+        options.innerHTML = `<button onclick="loadQ2()">Next ❤️</button>`;
+    });
+}
+
+/* Q2 */
+function loadQ2() {
+    setFade(() => {
+        question.innerText = "What do you love most about me, Disha? 💕";
+        options.innerHTML = `
+            <button onclick="q2Response('personality')">My personality 😌</button>
+            <button onclick="q2Response('looks')">My looks 😎</button>
+            <button onclick="q2Response('humor')">My humor 😂</button>
+            <button onclick="q2Response('everything')">Everything 💖</button>
+        `;
+    });
+}
+
+function q2Response(ans) {
+    setFade(() => {
+        let msg = "";
+        if (ans === 'personality') msg = "Glad my brain is doing something right 😄";
+        if (ans === 'looks') msg = "I knew it 😎";
+        if (ans === 'humor') msg = "At least someone finds me funny 😅";
+        if (ans === 'everything') msg = "Okay, you’re making this too easy ❤️";
+
+        question.innerText = msg;
+        options.innerHTML = `<button onclick="loadQ3()">Next ❤️</button>`;
+    });
+}
+
+/* Q3 */
+function loadQ3() {
+    setFade(() => {
+        question.innerText = "What’s our best memory, Disha? 💭";
+        options.innerHTML = `
+            <button onclick="q3Response('date')">First date 💑</button>
+            <button onclick="q3Response('funny')">Silly moments 😂</button>
+            <button onclick="q3Response('deep')">Deep talks 🌙</button>
+            <button onclick="q3Response('all')">Every moment ❤️</button>
+        `;
+    });
+}
+
+function q3Response(ans) {
+    setFade(() => {
+        let msg = "";
+        if (ans === 'date') msg = "That was special, wasn’t it? 🥺";
+        if (ans === 'funny') msg = "We’re kinda crazy together 🤪";
+        if (ans === 'deep') msg = "Those mean a lot to me 💭";
+        if (ans === 'all') msg = "You’re dangerously sweet 😭❤️";
+
+        question.innerText = msg;
+        options.innerHTML = `<button onclick="loadQ4()">Next ❤️</button>`;
+    });
+}
+
+/* Q4 */
+function loadQ4() {
+    setFade(() => {
+        question.innerText = "If I were with you right now what would you do, Disha? 😏";
+        options.innerHTML = `
+            <button onclick="q4Response('hug')">Hug you 🤗</button>
+            <button onclick="q4Response('kiss')">Kiss you 😘</button>
+            <button onclick="q4Response('annoy')">Annoy you 😜</button>
+            <button onclick="q4Response('never')">Never let go ❤️</button>
+        `;
+    });
+}
+
+function q4Response(ans) {
+    setFade(() => {
+        let msg = "";
+        if (ans === 'hug') msg = "I could really use that right now 🤍";
+        if (ans === 'kiss') msg = "Okay okay, calm down 😳";
+        if (ans === 'annoy') msg = "I would like it some times 😏";
+        if (ans === 'never') msg = "That means everything to me 🥹";
+
+        question.innerText = msg;
+        options.innerHTML = `<button onclick="finalMsg()">Final ❤️</button>`;
+    });
+}
+
+/* FINAL LETTER */
+function finalMsg() {
+    setFade(() => {
+        question.innerText = "For You, Disha ❤️";
+        options.innerHTML = `
+        <div class="letter">
+        Dear Disha,<br><br>
+
+        No matter what you clicked… every moment with you means the world to me.<br><br>
+
+        You make ordinary days feel special, and somehow everything feels lighter with you around.<br><br>
+
+        I don’t say this enough, but I genuinely feel lucky to have you in my life.<br><br>
+
+        This little surprise? Just a small way of saying how much you mean to me.<br><br>
+
+        Yours,<br>
+        ❤️
+        </div>
+        `;
+    });
+}
+
+loadQ1();
+</script>
+</body>
+</html>
